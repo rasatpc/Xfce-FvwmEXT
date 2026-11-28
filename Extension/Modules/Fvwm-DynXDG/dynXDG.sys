@@ -1,0 +1,110 @@
+## Modules: fvwm-dynXDG.sys
+
+# Fvwm-DynXDG
+# A lightweight, dynamic XDG application and recent-files menu for Fvwm3.
+# Scans standard and Flatpak .desktop entries on-the-fly with a flat dark UI.
+###################################
+
+# 0. Menu Styling (Flat Dark Theme)
+Colorset 52 fg #ffffff, bg #3d525c, hi #3d525c, sh #3d525c
+
+MenuStyle * Fvwm, Font "xft:Sans:size=11:antialias=True"
+MenuStyle * MenuColorset 36, ActiveColorset 52
+MenuStyle * BorderWidth 1, HilightBack, FlatSeparators
+MenuStyle * TrianglesSolid, TrianglesUseFore
+MenuStyle * VerticalItemSpacing 4 4, VerticalTitleSpacing 6 6
+
+# Left padding, Space horizontal, and Right padding
+MenuStyle * ItemFormat "%.10p%l%.12p%>%.6p"
+
+# 1. XDG Category Scanner
+DestroyFunc ShowAppCategory
+AddToFunc ShowAppCategory
++ I DestroyMenu recreate $0
++ I AddToMenu $0 "$1" Title
++ I PipeRead 'grep -rl "^Categories=" /usr/share/applications /usr/local/share/applications ~/.local/share/applications /var/lib/flatpak/exports/share/applications 2>/dev/null | while read -r f; do \
+    grep -q "^NoDisplay=true" "$f" && continue; \
+    grep -E "^(Categories|Name|GenericName|Exec)=" "$f" | grep -qiwE "$2" || continue; \
+    name=$(grep -m1 "^Name=" "$f" | cut -d= -f2-); \
+    cmd=$(grep -m1 "^Exec=" "$f" | cut -d= -f2- | sed -E "s/ %[a-zA-Z]//g"); \
+    [ -n "$name" ] && [ -n "$cmd" ] && printf "+ \\"%s\\" Exec exec %s\\n" "$name" "$cmd"; \
+  done | sort -u'
+
+# 2. Dynamic Recent Files & File Managers
+DestroyFunc ShowAvailableFiles
+AddToFunc ShowAvailableFiles
++ I DestroyMenu recreate DynFilesMenu
++ I AddToMenu DynFilesMenu "File Managers & Recent Files" Title
++ I PipeRead 'grep -rl "^Categories=" /usr/share/applications /usr/local/share/applications ~/.local/share/applications /var/lib/flatpak/exports/share/applications 2>/dev/null | while read -r f; do \
+    grep -q "^NoDisplay=true" "$f" && continue; \
+    grep -E "^Categories=" "$f" | grep -qw "FileManager" || continue; \
+    name=$(grep -m1 "^Name=" "$f" | cut -d= -f2-); \
+    cmd=$(grep -m1 "^Exec=" "$f" | cut -d= -f2- | sed -E "s/ %[a-zA-Z]//g"); \
+    [ -n "$name" ] && [ -n "$cmd" ] && printf "+ \\"[App] %s\\" Exec exec %s\\n" "$name" "$cmd"; \
+  done | sort -u; \
+  echo "+ \\"\\" Nop"; \
+  ls -t ~/Documents ~/Downloads 2>/dev/null | head -n 10 | while read -r item; do \
+    if [ -f "$HOME/Documents/$item" ]; then \
+      printf "+ \\"%s\\" Exec exec xdg-open \x27$HOME/Documents/%s\x27\\n" "$item" "$item"; \
+    elif [ -f "$HOME/Downloads/$item" ]; then \
+      printf "+ \\"%s\\" Exec exec xdg-open \x27$HOME/Downloads/%s\x27\\n" "$item" "$item"; \
+    fi; \
+  done'
+
+# 3. Dynamic Submenus
+DestroyMenu DynBrowserMenu
+AddToMenu DynBrowserMenu
++ DynamicPopupAction Function ShowAppCategory DynBrowserMenu "Available Browsers" "WebBrowser"
+
+DestroyMenu DynFilesMenu
+AddToMenu DynFilesMenu
++ DynamicPopupAction Function ShowAvailableFiles
+
+DestroyMenu DynOfficeMenu
+AddToMenu DynOfficeMenu
++ DynamicPopupAction Function ShowAppCategory DynOfficeMenu "Office & Editors" "Office|WordProcessor|Spreadsheet|Presentation|Database|TextEditor|Email|LibreOffice"
+
+DestroyMenu DynMediaMenu
+AddToMenu DynMediaMenu
++ DynamicPopupAction Function ShowAppCategory DynMediaMenu "Media & Graphics" "AudioVideo|Graphics"
+
+DestroyMenu DynPhotoMenu
+AddToMenu DynPhotoMenu
++ DynamicPopupAction Function ShowAppCategory DynPhotoMenu "Screenshot & Capture Tools" "Photography|Recorder|Screenshot|Screenshooter"
+
+DestroyMenu DynTerminalMenu
+AddToMenu DynTerminalMenu
++ DynamicPopupAction Function ShowAppCategory DynTerminalMenu "Terminals & Shells" "TerminalEmulator|Terminal|ConsoleOnly|Shell"
+
+# 4. Main Category Menu
+DestroyMenu DynXDGMenu
+AddToMenu DynXDGMenu "Fvwm-DynXDG" Title
++ "▸  Web Browsers"           Popup DynBrowserMenu
++ "▸  Files && Recent"        Popup DynFilesMenu
++ "▸  Office && Editors"      Popup DynOfficeMenu
++ "▸  Media && Graphics"      Popup DynMediaMenu
++ "▸  Photo && S-shots"       Popup DynPhotoMenu
++ "▸  Terminals"              Popup DynTerminalMenu
++ "" Nop
++ "↻  Restart"                Restart
+
+# 5. Menu Button & Styles
+DestroyModuleConfig AppMenuBtn: *
+*AppMenuBtn: Geometry 76x30+100+10
+*AppMenuBtn: Colorset 36
+*AppMenuBtn: PressColorset 52
+*AppMenuBtn: Font "xft:Sans:size=11:antialias=True"
+*AppMenuBtn: Frame 1
+
+*AppMenuBtn: (1x1, Title "☰  Menu", \
+  Action(Mouse 1) `Menu DynXDGMenu Root 100p 43p`)
+
+Style "AppMenuBtn" !Title, !Borders, Sticky, StaysOnTop
+Style "AppMenuBtn" WindowListSkip, CirculateSkip, NoIcon, NeverFocus
+
+# 6. Startup
+AddToFunc StartFunction
++ I Module FvwmButtons AppMenuBtn
+
+# Right-click on root desktop
+Mouse 3 R A Menu DynXDGMenu

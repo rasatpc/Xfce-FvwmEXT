@@ -18,7 +18,7 @@ SetEnv smallIcons $[EXT_DIR]/Modules/ControlMinPanel/icons
 DestroyModuleConfig ControlMP: *
 *ControlMP: Geometry 330x28-100+10
 *ControlMP: Fore #ffffff
-*ControlMP: Back #2b4e5e
+*ControlMP: Back #29353b
 *ControlMP: PressColorset 4
 *ControlMP: Frame 0
 *ControlMP: Rows 1
