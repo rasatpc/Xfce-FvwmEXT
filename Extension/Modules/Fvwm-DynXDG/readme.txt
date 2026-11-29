@@ -1,6 +1,8 @@
-================================================================================
+# readme.txt
+
+=================================
 Fvwm-DynXDG (Extension for Fvwm3)
-================================================================================
+=================================
 
 A lightweight, modular dynamic XDG application and recent-files menu for
 Fvwm3. Designed as a self-contained extension to be loaded by a main Fvwm3
@@ -9,7 +11,7 @@ without external Python or Perl dependencies.
 
 
 FEATURES
---------------------------------------------------------------------------------
+---------------------------------
 * Modular Design: Built to run as an independent extension sourced from a
   central `local.config` (or main `config`).
 * Zero Heavy Dependencies: Uses standard POSIX shell tools (grep, sed, sort)
@@ -25,7 +27,7 @@ FEATURES
 
 
 REQUIREMENTS
---------------------------------------------------------------------------------
+---------------------------------
 * Fvwm3
 * Standard GNU/POSIX coreutils (grep, sed, sort, ls)
 * xdg-utils (for opening recent files via xdg-open)
@@ -33,7 +35,7 @@ REQUIREMENTS
 
 
 INSTALLATION
---------------------------------------------------------------------------------
+---------------------------------
 1. Place `Fvwm-DynXDG.fvwm` inside your Fvwm3 extensions/config directory
    (e.g., ~/.fvwm/ or ~/.config/fvwm/).
 
@@ -49,14 +51,14 @@ Note: To test this extension in isolation without loading your full setup:
 
 
 USAGE
---------------------------------------------------------------------------------
+--------------------------------
 * Click the floating "Menu" button at the top-left of the screen (100+10).
 * Or right-click anywhere on the root desktop background.
 * Hover over any category to dynamically populate its application list.
 
 
 INTEGRATION & CUSTOMIZATION NOTES
---------------------------------------------------------------------------------
+----------------------------------
 * Colorsets: Uses Colorset 10 (normal) and Colorset 11 (active/hover). If
   your main `local.config` already defines Colorsets 10 and 11, update the
   numbers in Section 0 to avoid conflicts.
@@ -70,4 +72,3 @@ INTEGRATION & CUSTOMIZATION NOTES
 
 * Categories & Folders: Modify XDG category regex filters in Section 3 or
   the recent-files `ls -t` directories in Section 2 to suit your workflow.
-================================================================================
