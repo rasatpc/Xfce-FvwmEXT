@@ -1,38 +1,41 @@
 ## Modules: fvwm-dynXDG.sys
 
 # Fvwm-DynXDG
-# A lightweight, dynamic XDG application and recent-files menu.
+# A lightweight, dynamic XDG application, favorites, and recent-files menu.
 # Scans standard and Flatpak .desktop entries on-the-fly.
 ###################################
+
+SetEnv EXT_DIR $[HOME]/.fvwm/Extension
 
 # 0. Menu Styling (Flat Dark Theme)
 Read $[EXT_DIR]/Menu.conf
 
-# 1. XDG Category Scanner
+# 1. XDG Category & Favorites Scanners
 # Args: $0 = MenuName, $1 = MenuTitle, $2 = IncludeRegex, $3 = ExcludeRegex (optional)
 DestroyFunc ShowAppCategory
 AddToFunc ShowAppCategory
 + I DestroyMenu recreate $0
 + I AddToMenu $0 "$1" Title
-+ I PipeRead 'grep -rl "^Categories=" /usr/share/applications /usr/local/share/applications ~/.local/share/applications /var/lib/flatpak/exports/share/applications ~/.local/share/flatpak/exports/share/applications 2>/dev/null | while read -r f; do \
-    grep -q "^NoDisplay=true" "$f" && continue; \
-    grep -E "^(Categories|Name|GenericName|Exec)=" "$f" | grep -qiwE "$2" || continue; \
-    name=$(grep -m1 "^Name=" "$f" | cut -d= -f2-); \
-    [ -n "$3" ] && printf "%s" "$name" | grep -qiE "$3" && continue; \
-    cmd=$(grep -m1 "^Exec=" "$f" | cut -d= -f2- | sed -E "s/ %[a-zA-Z]//g"); \
-    [ -n "$name" ] && [ -n "$cmd" ] && printf "+ \\"%s\\" Exec exec %s\\n" "$name" "$cmd"; \
-  done | sort -u'
++ I PipeRead '$[EXT_DIR]/Modules/Fvwm-DynXDG/gen-xdg-menus.sh "$2" "$3"'
 
-SetEnv EXT_DIR $[HOME]/.fvwm/Extension
+DestroyFunc ShowFavorites
+AddToFunc ShowFavorites
++ I DestroyMenu recreate DynFavMenu
++ I AddToMenu DynFavMenu "Most Used Apps" Title
++ I PipeRead '$[EXT_DIR]/Modules/Fvwm-DynXDG/gen-favorites.sh'
 
 # 2. Dynamic Recent Files Scanner
 DestroyFunc ShowRecentFiles
 AddToFunc ShowRecentFiles
 + I DestroyMenu recreate DynRecentMenu
 + I AddToMenu DynRecentMenu "Recent Files" Title
-+ I PipeRead '~/.fvwm/Extension/Modules/Fvwm-DynXDG/recent-files.sh'
++ I PipeRead '$[EXT_DIR]/Modules/Fvwm-DynXDG/recent-files.sh'
 
 # 3. Dynamic Submenus
+DestroyMenu DynFavMenu
+AddToMenu DynFavMenu
++ DynamicPopupAction Function ShowFavorites
+
 DestroyMenu DynBrowserMenu
 AddToMenu DynBrowserMenu
 + DynamicPopupAction Function ShowAppCategory DynBrowserMenu "Available Browsers" "WebBrowser" ""
@@ -64,13 +67,15 @@ AddToMenu DynDevTermMenu
 # 4. Main Category Menu
 DestroyMenu DynXDGMenu
 AddToMenu DynXDGMenu "Fvwm-DynXDG" Title
++ "★  Favorites"              Popup DynFavMenu
++ "" Nop
 + "▸  Web Browsers"           Popup DynBrowserMenu
 + "▸  File Managers"          Popup DynFilesMenu
-+ "▸  Recent Files"           Popup DynRecentMenu
 + "▸  Office && Editors"      Popup DynOfficeMenu
 + "▸  Graphics && Media"      Popup DynMediaMenu
 + "▸  Photo && S-shots"       Popup DynPhotoMenu
 + "▸  Dev && Terminals"       Popup DynDevTermMenu
++ "▸  Recent Files"           Popup DynRecentMenu
 + "" Nop
 + "↻  Restart"                Restart
 

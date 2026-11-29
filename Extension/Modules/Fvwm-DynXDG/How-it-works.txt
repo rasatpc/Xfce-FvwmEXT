@@ -1,0 +1,8 @@
+How It Works
+gen-xdg-menus.sh routes every app launch through a lightweight wrapper (launch-track.sh).
+
+launch-track.sh increments a launch counter in ~/.cache/fvwm-dynxdg-usage and immediately launches the app in the background.
+
+gen-favorites.sh reads the usage log, sorts by launch count (top 8 apps), and builds the DynFavMenu submenu on the fly.
+
+resent-files.sh dynamically generates the menu listing 12 most recently modified files, allowing to open them directly.
