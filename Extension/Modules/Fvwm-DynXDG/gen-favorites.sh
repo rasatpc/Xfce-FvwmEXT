@@ -1,9 +1,9 @@
 #!/bin/sh
-# Outputs the top 8 most-used applications as Fvwm3 menu items
+# Outputs the top 12 most-used applications as Fvwm3 menu items
 
 DB="${XDG_CACHE_HOME:-$HOME/.cache}/fvwm-dynxdg-usage"
 WRAPPER="$HOME/.fvwm/Extension/Modules/Fvwm-DynXDG/launch-track.sh"
-LIMIT=8
+LIMIT=12
 
 if [ ! -s "$DB" ]; then
     printf '+ "(No usage history yet)" Nop\n'

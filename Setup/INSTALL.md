@@ -1,48 +1,87 @@
-31 October 2026
+30 November 2026
 
-# HOW TO INSTALL AND RUN IN XFCE.
+# How to Install and Run in Xfce
 
-Debian based GNU/Linux:
-* sudo apt update
-* sudo apt install fvwm3 (or fvwm)
+## 1. Install FVWM
 
-Arch Linux:
-* sudo pacman -Syu fvwm3 (or fvwm)
+Choose your operating system below to install **FVWM3** (recommended) or **FVWM2**:
 
-Fedora/OpenSUSE/other RPM-based distros:
-* sudo dfn install fvwm3
+**Debian / Ubuntu-based GNU/Linux:**
+sudo apt update
+sudo apt install fvwm3
 
-FreeBSD:
-* pkg install fvwm3
+*(Or install `fvwm` for FVWM2)*
 
-# FVWM EXTENSION DEPENDENCIES
+**Arch Linux:**
+sudo pacman -Syu fvwm3
 
-Required by quick note, thumbnails, screen resolution, and search app:
-* sudo apt install imagemagick-common x11-utils zenity xdotool
-* sudo pacman -Syu imagemagick xorg-xdpyinfo zenity xdotool
-* sudo dnf install ImageMagick xwd xdpyinfo zenity xdotool
-* pkg install ImageMagick7 xprop xwininfo xdpyinfo zenity xdotool
+*(Or install `fvwm` for FVWM2)*
 
-# Download Xfce-FvwmEXT:
-* https://www.xfce-look.org/p/1774061
-* https://github.com/rasatpc/Xfce-FvwmEXT/archive/refs/heads/main.zip
+**Fedora / RHEL-based distros:**
+sudo dnf install fvwm3
 
-Extract and copy the subfolders to ~/.fvwm
+**openSUSE:**
+sudo zypper install fvwm3
 
-# Load Fvwm at login, and logout.
-It automatically copies the Fvwm2-3.desktop file to .config/autostart/.
+**FreeBSD:**
+sudo pkg install fvwm3
 
-OR
+## 2. Install Extension Dependencies
 
-Run an alternative in Xfce by typing the line below in a terminal, and logout.
-cp ~/.fvwm/Setup/autostart/Fvwm2-3.desktop ~/.config/autostart/
+These packages are required for quick notes, live window thumbnails, screen resolution detection, and application search:
 
-# Load Xfce at login.
-It is ready to use.
+**Debian / Ubuntu:**
+sudo apt install imagemagick x11-utils zenity xdotool
 
-# Optional
-FvwmPanel is an optional extension that adds additional Fvwm features. It requires moving the Xfce panel to the left side, vertically. To install in .fvwm/userEXT.sys, add the below line:
-Read $[EXT_DIR]/Modules/FluxPanel/fluxbox-panel.sys
+*(Note: On some Debian/Ubuntu releases, `imagemagick-common` alone does not include the `import` command needed for thumbnails—installing `imagemagick` ensures all tools are present.)*
 
-# NOTE
-* For transparency, use the same wallpaper in both Fvwm and Xfce.
+**Arch Linux:**
+sudo pacman -Syu imagemagick xorg-xdpyinfo xorg-xprop xorg-xwininfo zenity xdotool
+
+**Fedora:**
+sudo dnf install ImageMagick xwd xdpyinfo xprop xwininfo zenity xdotool
+
+**FreeBSD:**
+sudo pkg install ImageMagick7 xprop xwininfo xdpyinfo zenity xdotool
+
+## 3. Download and Extract Xfce-FvwmEXT
+
+1. Download the archive from either source:
+   * [Xfce-Look](https://www.xfce-look.org/p/1774061)
+   * [GitHub Direct Zip](https://github.com/rasatpc/Xfce-FvwmEXT/archive/refs/heads/main.zip)
+
+2. Extract the archive and copy all contents inside `Xfce-FvwmEXT-main/` into `~/.fvwm/`:
+
+   mkdir -p ~/.fvwm
+   cp -r Xfce-FvwmEXT-main/* Xfce-FvwmEXT-main/.BGdefault ~/.fvwm/
+
+## 4. Activate FVWM in Xfce
+
+Choose **one** of the following methods:
+
+* **Option A (Automatic):** Log out of your current session, select **FVWM** at your display manager login screen, and log in. At first startup, FvwmEXT automatically copies `Fvwm2-3.desktop` to `~/.config/autostart/`. Log out again.
+* **Option B (Manual from Xfce):** Run the following command in your terminal while inside Xfce, then log out:
+
+  mkdir -p ~/.config/autostart
+  cp ~/.fvwm/Setup/autostart/Fvwm2-3.desktop ~/.config/autostart/
+
+Log back into your **Xfce** session—FVWM will automatically replace `xfwm4` and be ready to use.
+
+## Optional: Enable FvwmPanel
+
+**FvwmPanel** adds a Fluxbox-style rounded panel with extra FVWM features. 
+
+1. Move your existing Xfce panel vertically to the **left side** of the screen.
+2. Open `~/.fvwm/userEXT.sys` (copied from `Setup/userEXTSAMPLE.sys` on first run) and add:
+
+   Read \$[EXT_DIR]/Modules/FluxPanel/fluxbox-panel.sys
+
+3. Restart FVWM to apply changes.
+
+## Notes & Reverting
+
+* **Transparency:** For pseudo-transparency to blend properly, set the **same wallpaper** in both FVWM and Xfce.
+* **Uninstall / Revert to Xfce's default window manager (`xfwm4`):**
+
+  rm ~/.config/autostart/Fvwm2-3.desktop
+  xfwm4 --replace &

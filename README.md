@@ -1,30 +1,35 @@
 # Xfce with FvwmEXT
 
-This model integrates Fvwm with Desktop Environments, allowing selected Fvwm configs (extensions) to run on a DE and making it a complete system. For example, Xfce is an excellent application manager, whereas Fvwm is one of the best window and virtual managers. This combination is lightweight yet offers unlimited functionality.
+**FvwmEXT** integrates the [FVWM](https://fvwm.org) window manager into existing Desktop Environments (DEs). While Xfce excels at session and application management, FVWM provides unmatched window control and virtual desktop management. Combining the two creates a lightweight, responsive desktop without sacrificing Xfce's convenience.
 
-For Xfce, FvwmEXT is streamlined to include the most helpful configs for the Desktop Environment without interfering with the current system and setup.
+For Xfce, FvwmEXT is streamlined to replace `xfwm4` with the most useful FVWM extensions while leaving your existing Xfce setup and system configurations intact.
 
-# Main features:
-* Iconified Thumbnails.
-* Full-Screen Maximize.
-* Fvwm OverView (overview of active windows).
-* Tiling (automatically snaps windows into non-overlapping grids).
+![Xfce with FvwmEXT Screenshot](https://rasatpc.net)
 
-# General features:
-* Pager 1x4 - miniature view of the desktops and pages.
-* 4-button Window Title Bar - Tile, Iconify, Min, and Max.
-* Page Indicator - shows the active desk and page number.
-* Auto Move Windows - automatically moves apps to a specific desk/page.
+## Features
 
-# Optional
-* FvwmPanel - Fluxbox-style round-ended panel with additional Fvwm features: taskbar, zenity text entry, and menu (Restart, Identity and FvwmPrompt).
+### Core Extensions
+* **Dynamic Menus:** XDG application menu, favorite apps, and recent files.
+* **Iconified Thumbnails:** Minimized windows render as live desktop thumbnails.
+* **Window Overview:** Exposé-style overview of all active windows.
+* **Window Tiling:** Automatically snaps windows into non-overlapping grids.
+* **Full-Screen Maximize:** True full-screen maximization mode.
 
-At first Fvwm startup, it adds Fvwm2-3.desktop with the command "fvwm --replace" to .config/autostart/. It loads Fvwm when the DE starts.
+### Window & Workspace Management
+* **4-Button Title Bar:** Dedicated buttons for Tiling, Iconify, Maximize, and Close.
+* **Workspace Pager (1x4):** Miniature view of your virtual desktops and pages.
+* **FvwmIconMan:** Taskbar window management configured with 4 button managers.
+* **Auto-Move Windows:** Rules to automatically send specific applications to designated desktops or pages.
 
-Screenshot:
-https://rasatpc.net/Xfce-FvwmEXT/Xfce-FvwmEXT-3.2.5.png
+### Optional Components
+* **FvwmPanel:** A Fluxbox-style rounded panel featuring a taskbar, Zenity text entry, and a quick-access menu (*Restart*, *Identity*, and *FvwmPrompt*).
 
-# Where to download and how to install?
-It's easy... download, extract, install five packages, start/log out of Fvwm, start the DE, and ready to use.
+## How It Works
 
-* Read Setup/INSTALL.md
+Upon your first FVWM startup, FvwmEXT automatically creates `~/.config/autostart/Fvwm2-3.desktop` executing `fvwm --replace`. This ensures FVWM seamlessly takes over window management every time you log into your Xfce session.
+
+## Installation
+
+Getting started is straightforward: download, extract, install five dependencies, and switch your session.
+
+👉 **See [Setup/INSTALL.md](Setup/INSTALL.md) for step-by-step instructions.**

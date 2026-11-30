@@ -42,7 +42,7 @@ DestroyModuleConfig MgrMenuBar: *
 *MgrMenuBar: (1x25, Title "Menu", ActionOnPress, Action(Mouse 1) "Menu MenuPanel rectangle $widthx$height+$left+$top -105m 0")
 *MgrMenuBar: (1x1, Colorset 12, Frame 0)
 
-Style MgrMenuBar !Title, !Borders, Sticky, WindowListSkip, StaysOnBottom, EWMHIgnoreStrutHints, NeverFocus
+Style MgrMenuBar !Title, !Borders, Sticky, WindowListSkip, StaysOnTop, EWMHIgnoreStrutHints, NeverFocus
 
 # GLOBAL BUTTON PROPERTIES & COLORS
 # ====================================
@@ -58,7 +58,7 @@ DestroyModuleConfig FvwmIconMan:*
 *FvwmIconMan: * Sort id
 
 # Apply Colorsets & Flat Button Relief
-*FvwmIconMan: * Colorset 		9		# Background
+*FvwmIconMan: * Colorset 		15		# Background
 *FvwmIconMan: * PlainColorset	36	 	# Window unfocus
 *FvwmIconMan: * FocusColorset	35	 	# Window focus
 *FvwmIconMan: * IconColorset	39		# Window minimized

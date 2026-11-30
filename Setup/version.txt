@@ -1,2 +1,2 @@
-31 October 2026
-Xfce-FvwmEXT ver. 3.2.5
+30 November 2026
+Xfce-FvwmEXT ver. 4.0.1

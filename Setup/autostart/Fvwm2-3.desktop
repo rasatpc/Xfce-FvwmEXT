@@ -1,6 +1,4 @@
 [Desktop Entry]
-Exec=sh -c "sleep 1 && fvwm --replace"
-Exec=sh -c "sleep 1 && fvwm3 --replace"
-
-#Exec=fvwm --replace
-#Exec=fvwm3 --replace
+Type=Application
+Name=Fvwm2-3
+Exec=sh -c "sleep 1 && if command -v fvwm3 >/dev/null 2>&1; then exec fvwm3 --replace; else exec fvwm --replace; fi"

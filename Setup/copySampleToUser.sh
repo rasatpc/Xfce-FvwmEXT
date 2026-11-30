@@ -1,11 +1,10 @@
 #!/bin/sh
 
-# Copy userEXTSAMPLE.sys to .fvwm/
+# Copy userEXTSAMPLE.sys to ~/.fvwm/userEXT.sys if it does not exist
 
-cd $HOME/.fvwm
+cd "$HOME/.fvwm" || exit 1
 
-# Check if file does not exist.
-FILE=userEXT.sys
+FILE="userEXT.sys"
 if [ ! -f "$FILE" ]; then
-    cp $HOME/.fvwm/Setup/userEXTSAMPLE.sys userEXT.sys
+    cp "$HOME/.fvwm/Setup/userEXTSAMPLE.sys" "$FILE"
 fi

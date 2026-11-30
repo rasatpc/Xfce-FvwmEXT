@@ -1,23 +1,24 @@
-## .fvwm/userEXT.sys
+## ~/.fvwm/userEXT.sys
 
-## If not yet exist, copy/rename userEXTSAMPLE.sys to .fvwm/userEXT.sys, and Restart.
+## If this file does not exist yet, copy Setup/userEXTSAMPLE.sys to
+## ~/.fvwm/userEXT.sys and restart FVWM.
 
-## userEXT.sys is for you to edit/remove .fvwm/Extension configs.
-## Make your changes and add your own.
+## Use userEXT.sys to override, remove, or add to .fvwm/Extension configs without losing your changes during updates.
 
 SetEnv USER_DIR $[HOME]/.fvwm/User
 
 ##################################
-## USER (user changes and addon).
+## USER OVERRIDES & ADD-ONS
 
-# EXAMPLE:
-# Copy ~/.fvwm/Exention/Functions/autoMoveW.sys to ~/.fvwm/User/
-# Untag to activate and Restart.
+# EXAMPLE: Auto-move specific apps to designated desktops/pages
+# 1. Copy ~/.fvwm/Extension/Functions/autoMoveW.sys to ~/.fvwm/User/
+# 2. Edit your rules in ~/.fvwm/User/autoMoveW.sys
+# 3. Uncomment the line below and restart FVWM:
 
-Read $[USER_DIR]/autoMoveW.sys
+# Read $[USER_DIR]/autoMoveW.sys
 
-## Fluxbox-style round-ended panel.
-## Move Xfce panel to the left side, vertically.
-## Untag the below line and Restart.
+## OPTIONAL: Fluxbox-style round-ended panel (FvwmPanel)
+# 1. Move your Xfce panel vertically to the left side of the screen
+# 2. Uncomment the line below and restart FVWM:
 
 # Read $[EXT_DIR]/Modules/FluxPanel/fluxbox-panel.sys
