@@ -4,7 +4,7 @@ FvwmEXT integrates the [FVWM](https://fvwm.org) window manager into existing Des
 
 For Xfce, FvwmEXT is streamlined to replace `xfwm4` with the most useful FVWM extensions while leaving your existing Xfce setup and system configurations intact.
 
-![Xfce with FvwmEXT Screenshot](https://rasatpc.net/Xfce-FvwmEXT/Xfce-FvwmEXT-4.0.1.png)
+[Screenshot:](https://rasatpc.net/Xfce-FvwmEXT/Xfce-FvwmEXT-4.0.1.png)
 
 ## Features
 
@@ -32,4 +32,4 @@ Upon your first FVWM startup, FvwmEXT automatically creates `~/.config/autostart
 
 Getting started is straightforward: download, extract, install five dependencies, and switch your session.
 
-👉 See [Setup/INSTALL.md](Setup/INSTALL.md) for step-by-step instructions.
+👉 See *(Setup/INSTALL.md)* for step-by-step instructions.
