@@ -32,4 +32,4 @@ Upon your first FVWM startup, FvwmEXT automatically creates `~/.config/autostart
 
 Getting started is straightforward: download, extract, install five dependencies, and switch your session.
 
-👉 See *(Setup/INSTALL.md)* for step-by-step instructions.
+👉 See *Setup/INSTALL.md* for step-by-step instructions.
