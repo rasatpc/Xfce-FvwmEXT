@@ -4,11 +4,11 @@ FvwmEXT integrates the [FVWM](https://fvwm.org) window manager into existing Des
 
 For Xfce, FvwmEXT is streamlined to replace `xfwm4` with the most useful FVWM extensions while leaving your existing Xfce setup and system configurations intact.
 
-[Screenshot:](https://rasatpc.net/Xfce-FvwmEXT/Xfce-FvwmEXT-4.0.1.png)
+[Screenshot:](https://rasatpc.net/Xfce-FvwmEXT/Xfce-FvwmEXT-v4.0.1.png)
 
 ## Features
 
-### Extensions
+### Extensions (configs)
 * Dynamic Menus: XDG application menu, favorite apps, and recent files.
 * Iconified Thumbnails: Minimized windows render as live desktop thumbnails.
 * Window Overview: Exposé-style overview of all active windows.

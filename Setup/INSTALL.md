@@ -1,4 +1,4 @@
-30 November 2026
+# 1 December 2026
 
 # How to Install and Run in Xfce
 
