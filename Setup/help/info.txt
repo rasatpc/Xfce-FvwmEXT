@@ -1,4 +1,4 @@
-Xfce-FvwmEXT (Extensions) v4.0.1
+## Xfce-FvwmEXT (Extensions) v4.0.3
 ================================
 
 Combining Xfce with FVWM (fvwm2 or fvwm3) replaces Xfce's default window manager (xfwm4) with FVWM's ultra-lightweight, customizable virtual window manager.

@@ -1,5 +1,5 @@
-# Modules: IconMan-4mgr.sys
-# FvwmIconMan with Four Managers and FvwmButtons MenuPanel
+## Modules: IconMan-4mgr.sys
+## FvwmIconMan with four Managers and FvwmButtons MenuPanel
 
 # USER APPLICATION SELECTION PROFILE
 Read $[EXT_DIR]/Modules/FIconMan-Mgr/manager-menu.conf
@@ -103,7 +103,7 @@ DestroyModuleConfig FvwmIconMan:*
 
 # 4. Everything else (catch-all via DontShow)
 *FvwmIconMan: 4 Title "Misc-App"
-*FvwmIconMan: 4 ManagerGeometry 1x4-0+742
+*FvwmIconMan: 4 ManagerGeometry 1x5-0+742
 *FvwmIconMan: 4 DontShow  $[infostore.AppGroup_DevSys] \
 						  $[infostore.AppGroup_WebCom] \
 						  $[infostore.AppGroup_GraphMed]
