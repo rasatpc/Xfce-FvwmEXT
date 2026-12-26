@@ -59,7 +59,7 @@ Colorset 20 fg #ffffff, bg #4e3715, hi #2b4e5e, sh #2b4e5e
 Colorset 21  fg #ffffff, bg #028383, hi, sh, Plain, NoShape
 Colorset 22  fg #ffffff, bg #000000, hi, sh, Plain, NoShape
 
-## Title active color
+## Title active Windows
 Colorset 26 fg #ffffff, bg #2b4e5e, hi #2b4e5e, sh #2b4e5e, Plain, NoShape
 Colorset 32 fg black, bg #9c9c9c, hi #24424f, sh #111f26, Plain, NoShape
 Colorset 38 fg #ffffff, bg #2b4e5e, hi, sh, Plain, NoShape
@@ -81,3 +81,6 @@ Colorset 40 VGradient 64 5 #5d507e 0 #444444 30 #eeeeee 50 #eeeeee 70 #444444 90
 
 ### Taskpanel
 Colorset 41 fg #ffffff, bg #29353b, hi #ffffff, sh #ffffff, Plain
+
+### Menu
+Colorset 52 fg #ffffff, bg #4d6672, hi #4d6672, sh #4d6672

@@ -2,7 +2,7 @@
 ## FvwmIconMan with four Managers and FvwmButtons MenuPanel
 
 # USER APPLICATION SELECTION PROFILE
-Read $[EXT_DIR]/Modules/FIconMan-Mgr/manager-menu.conf
+Read "$[EXT_DIR]/Modules/FIconMan-Mgr/manager-menu.conf"
 
 # Remove existing modules on reload
 KillModule FvwmButtons FvwmPanel
@@ -12,9 +12,8 @@ KillModule FvwmIconMan
 ## Time/Day panel
 Style FvwmScript !Borders, !Title
 
-# Manager Background
+# Manager Background (Colorset 9 is reserved in Colorsets.sys)
 Colorset 9 fg #ffffff, bg #066e92, hi #066e92, sh #066e92, Plain, NoShape
-# ColorSet 9 RootTransparent Buffer, Tint #29353b 15, fg black, bg white
 
 # Minimized Windows
 Colorset 39 fg #000000, bg #59667c, hi #4b5563, sh #1f2937, Plain, NoShape
@@ -25,12 +24,11 @@ AddToFunc FocusAndRaise
 + I Raise
 + I Focus
 
-# MenuPanel
-# Check manager-menu.conf
-
 # MENU BUTTON (FvwmButtons: 90x25 button + 1px white line)
 # ========================================================
-DestroyModuleConfig MgrMenuBar: *
+Style MgrMenuBar !Title, !Borders, Sticky, WindowListSkip, StaysOnTop, EWMHIgnoreStrutHints, NeverFocus
+
+DestroyModuleConfig MgrMenuBar:*
 *MgrMenuBar: Geometry 90x26-0+352
 *MgrMenuBar: Rows 26
 *MgrMenuBar: Columns 1
@@ -41,8 +39,6 @@ DestroyModuleConfig MgrMenuBar: *
 
 *MgrMenuBar: (1x25, Title "Menu", ActionOnPress, Action(Mouse 1) "Menu MenuPanel rectangle $widthx$height+$left+$top -105m 0")
 *MgrMenuBar: (1x1, Colorset 12, Frame 0)
-
-Style MgrMenuBar !Title, !Borders, Sticky, WindowListSkip, StaysOnTop, EWMHIgnoreStrutHints, NeverFocus
 
 # GLOBAL BUTTON PROPERTIES & COLORS
 # ====================================
@@ -57,17 +53,21 @@ DestroyModuleConfig FvwmIconMan:*
 *FvwmIconMan: * DrawIcons always
 *FvwmIconMan: * Sort id
 
-# Apply Colorsets & Flat Button Relief
-*FvwmIconMan: * Colorset 		15		# Background
-*FvwmIconMan: * PlainColorset	36	 	# Window unfocus
-*FvwmIconMan: * FocusColorset	35	 	# Window focus
-*FvwmIconMan: * IconColorset	39		# Window minimized
+# Apply Colorsets & Flat Button Relief (comments on separate lines!)
+# Background
+*FvwmIconMan: * Colorset 15
+# Window unfocus
+*FvwmIconMan: * PlainColorset 36
+# Window focus
+*FvwmIconMan: * FocusColorset 35
+# Window minimized
+*FvwmIconMan: * IconColorset 39
 
 *FvwmIconMan: * ReliefThickness 1
-*FvwmIconMan: * PlainButton		flat
-*FvwmIconMan: * FocusButton		up
-*FvwmIconMan: * SelectButton	flat
-*FvwmIconMan: * IconButton		flat
+*FvwmIconMan: * PlainButton flat
+*FvwmIconMan: * FocusButton up
+*FvwmIconMan: * SelectButton flat
+*FvwmIconMan: * IconButton flat
 
 ## Mouse Actions
 # ====================================
@@ -76,12 +76,12 @@ DestroyModuleConfig FvwmIconMan:*
 *FvwmIconMan: * Action Mouse 2 N sendcommand "Thumbnail"
 *FvwmIconMan: * Action Mouse 3 N sendcommand "Close"
 
-# Middle-scroll - Move window one Desk up and down.
-*FvwmIconMan: * Action Mouse 4 A sendcommand "MoveToDesk +1"
-*FvwmIconMan: * Action Mouse 5 A sendcommand "MoveToDesk -1"
+# Middle-scroll - Move window one Desk up and down (bounded to desks 0-3).
+*FvwmIconMan: * Action Mouse 4 A sendcommand "MoveToDesk 1 0 3"
+*FvwmIconMan: * Action Mouse 5 A sendcommand "MoveToDesk -1 0 3"
 
-# Ctrl + Right-click - Window Cloning
-*FvwmIconMan: * Action Mouse 3 C sendcommand "Exec exec $[w.resource]"
+# Ctrl + Right-click - Window Cloning (lowercases resource name safely)
+*FvwmIconMan: * Action Mouse 3 C sendcommand 'Exec exec sh -c "exec \$(printf %s \"\$1\" | tr A-Z a-z)" _ $[w.resource]'
 
 # MANAGER 1-4 (Positioned vertically on right edge)
 # =================================================
@@ -104,15 +104,14 @@ DestroyModuleConfig FvwmIconMan:*
 # 4. Everything else (catch-all via DontShow)
 *FvwmIconMan: 4 Title "Misc-App"
 *FvwmIconMan: 4 ManagerGeometry 1x5-0+742
-*FvwmIconMan: 4 DontShow  $[infostore.AppGroup_DevSys] \
-						  $[infostore.AppGroup_WebCom] \
-						  $[infostore.AppGroup_GraphMed]
+*FvwmIconMan: 4 DontShow $[infostore.AppGroup_DevSys] \
+                         $[infostore.AppGroup_WebCom] \
+                         $[infostore.AppGroup_GraphMed]
 
 # STARTUP & STYLES
 
-AddToFunc StartFunction
-+ I Module FvwmButtons MgrMenuBar
-+ I Module FvwmIconMan
+# Module FvwmButtons MgrMenuBar (started in StartFunction)
+# Module FvwmIconMan (started in StartFunction)
 
 # Disable all 10 titlebar layout buttons individually
 Style FvwmIconMan !Button 0, !Button 1, !Button 2, !Button 3, !Button 4

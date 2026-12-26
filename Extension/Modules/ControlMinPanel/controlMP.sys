@@ -1,21 +1,23 @@
 ## Modules: controlMP.sys
 
-## Help Menu
+# Prevent duplicate panels on FVWM restart
+KillModule FvwmButtons ControlMP
 
+## Help Menu
 DestroyMenu MenuStart
 AddToMenu MenuStart
-+ "Info " $[infostore.EDT] $[SUP_DIR]/help/info.txt
-+ "Bindings " $[infostore.EDT] $[EXT_DIR]/Binding.sys
-
-+ "How To " Exec exec display -size 960x540 $[HOME]/.fvwm/Setup/help/Xfce-FvwmEXT-help.png
++ "Info"   $[infostore.EDT] "$[SUP_DIR]/help/info.txt"
++ "Bindings" $[infostore.EDT] "$[fvwm_conf]/bindings.conf"
++ "How To" Exec exec display -size 960x540 "$[SUP_DIR]/help/Xfce-FvwmEXT-help.png"
 
 ## Small icons
+SetEnv smallIcons "$[EXT_DIR]/Modules/ControlMinPanel/icons"
 
-SetEnv smallIcons $[EXT_DIR]/Modules/ControlMinPanel/icons
+## Style Setting (applied before module launch)
+Style ControlMP !Borders, !Title, WindowListSkip, StaysOnTop, Sticky, NeverFocus
 
 ## Panel
-
-DestroyModuleConfig ControlMP: *
+DestroyModuleConfig ControlMP:*
 *ControlMP: Geometry 330x28-100+10
 *ControlMP: Fore #ffffff
 *ControlMP: Back #29353b
@@ -24,18 +26,14 @@ DestroyModuleConfig ControlMP: *
 *ControlMP: Rows 1
 *ControlMP: Pixmap none
 *ControlMP: Font "xft:Sans:size=11:antialias=True"
-  
-*ControlMP: (Icon $[smallIcons]/search-wb.png, Action(Mouse 1) "Exec exec xfce4-appfinder", Padding 0 0 )
-*ControlMP: (Icon $[smallIcons]/resize-wb.png, Action Resize, Padding 0 0 )
-*ControlMP: (Icon $[smallIcons]/move-wb.png, Action Move, Padding 0 0  )
+
+*ControlMP: (Icon $[smallIcons]/search-wb.png, Action(Mouse 1) "Exec exec xfce4-appfinder", Padding 0 0)
+*ControlMP: (Icon $[smallIcons]/resize-wb.png, Action Resize, Padding 0 0)
+*ControlMP: (Icon $[smallIcons]/move-wb.png, Action Move, Padding 0 0)
 
 *ControlMP: (Title Help, Frame 1, ActionOnPress, \
-Action(Mouse 1) Menu MenuStart Rectangle +$left+36 0 12m)
+    Action(Mouse 1) Menu MenuStart Rectangle +$left+36 0 12m)
 
-*ControlMP: (Title Revert, Frame 1, Action "Exec exec xfwm4 --replace &" )
+*ControlMP: (Title Revert, Frame 1, Action "Exec exec xfwm4 --replace &")
 
 Module FvwmButtons ControlMP
-
-## Style Setting
-
-Style ControlMP !Borders, !Title, WindowListSkip, StaysOnTop, Sticky, NeverFocus

@@ -1,34 +1,33 @@
 ## Functions: thumbnail.sys
+## Check .fvwm/autostart.conf
 
-## Set Thumbnail cache folder
+## Set Thumbnail cache folder & clean stale cache on load/restart
+SetEnv cacheth "$[EXT_DIR]/Functions/Thumbnails/cache"
+Exec exec rm -f "$[cacheth]"/icon.tmp.*
 
-SetEnv cacheth $[EXT_DIR]/Functions/Thumbnails/cache
-
-## Thumbnail fuction
-
+## Thumbnail function
 DestroyFunc Thumbnail
 AddToFunc Thumbnail
 + I Raise
 + I ThisWindow (!Shaded, Iconifiable, !Iconic) PipeRead \
-       "xwd -silent -id $[w.id] | convert -scale 117 -frame 1x1 \
-       -mattecolor black -quality 0 xwd:- \
-       png:$[cacheth]/icon.tmp.$[w.id].png \
-       && echo WindowStyle IconOverride, \
-       Icon $[cacheth]/icon.tmp.$[w.id].png \
-       || echo Nop"
+    "xwd -silent -id $[w.id] | convert -thumbnail 117 -frame 1x1 \
+    -mattecolor black -quality 0 xwd:- \
+    \"png:$[cacheth]/icon.tmp.$[w.id].png\" \
+    && echo WindowStyle IconOverride, Icon \"$[cacheth]/icon.tmp.$[w.id].png\" \
+    || echo Nop"
 + I Iconify
 
 DestroyFunc DeThumbnail
 AddToFunc DeThumbnail
-+ I Exec rm -f $[cacheth]/icon.tmp.$[w.id].png
-+ I DestroyWindowStyle
++ I Exec exec rm -f "$[cacheth]/icon.tmp.$[w.id].png"
++ I WindowStyle !IconOverride, Icon
+
+DestroyModuleConfig FvwmEvent:*
 *FvwmEvent: deiconify DeThumbnail
-AddToFunc StartFunction I Module FvwmEvent
 
-## Iconfy (minimize) to Thumbnail Placeholder
-
+## Iconify (minimize) to Thumbnail Placeholder
 Style * IconBox 400x600-0+360, IconGrid 2 4, \
-IconFill top right, !IconTitle, IconBackgroundRelief 0
+    IconFill top right, !IconTitle, IconBackgroundRelief 0
 
-## Mouse Binding
-Mouse 1 I A Iconify off # One click deiconify
+## Mouse Binding (One-click deiconify)
+Mouse 1 I A Iconify off

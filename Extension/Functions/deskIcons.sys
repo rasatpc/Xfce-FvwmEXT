@@ -79,8 +79,7 @@ DestroyModuleConfig DeskTitleIcon: *
 *DeskTitleIcon: (10x1, Colorset 50)
 *DeskTitleIcon: (84x1, Title OverView, Action FoverView)
 
-# Module FvwmButtons DeskTitleIcon
-AddToFunc StartFunction I Module FvwmButtons DeskTitleIcon
+# Module FvwmButtons DeskTitleIcon (check StartFunction)
 
 ## Style Setting
 

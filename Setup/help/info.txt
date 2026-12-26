@@ -1,13 +1,14 @@
 ## Xfce-FvwmEXT (Extensions) v4.0.3
-================================
+=====================================
 
-Combining Xfce with FVWM (fvwm2 or fvwm3) replaces Xfce's default window manager (xfwm4) with FVWM's ultra-lightweight, customizable virtual window manager.
+Combining Xfce with FVWM (fvwm3 / fvwm2) replaces Xfce's default window manager (xfwm4) with FVWM's ultra-lightweight, customizable virtual window manager.
 
 HOW IT WORKS
 * Xfce: Handles the session manager, application finder, panels, desktop icons, wallpaper, and system daemons.
 * FVWM: Handles window decorations, virtual desktop grids, pagers, and key/mouse bindings with minimal memory overhead.
 
 KEY FEATURES
+* Modular Configuration: Split into clean, dedicated files inside Conf/ (styles.conf, functions.conf, bindings.conf, menus.conf, and modules.conf) alongside safe user.conf and autostart.conf overrides.
 * Dynamic Menus: XDG application menu, favorite apps, and recent files.
 * 4-Button Title Bar: Dedicated buttons for Tiling, Iconify, Maximize, and Close.
 * FvwmIconMan: Taskbar window management with 4 button managers.
@@ -16,18 +17,20 @@ KEY FEATURES
 * Fvwm-OverView: Uses iconified, live thumbnails to visually pick windows.
 
 DIRECTORY STRUCTURE
-FvwmEXT provides ready-made configs you can use or modify across three folders:
+FvwmEXT organizes its configuration and overrides across four folders and two root override files:
+* Conf: Modular core configs (styles.conf, functions.conf, bindings.conf, menus.conf, modules.conf).
 * Extension: Core functions, decors, menus, and modules.
 * Setup: Additional configs and first-run setup scripts.
-* User: Custom overrides applied on top of .fvwm/Extension settings.
+* User: Custom user assets and overrides applied on top of Extension settings.
+* user.conf & autostart.conf: Safe root-level files for custom tweaks and startup commands.
 
 HOW TO
-See the attached screenshot for an overview of the main features:
-/fvwm/Setup/help/Xfce-FvwmEXT-help.png
+See the included screenshot for an overview of the main features:
+.fvwm/Setup/help/Xfce-FvwmEXT-help.png
 
 NOTE
 FvwmEXT temporarily removes Conky when FVWM replaces xfwm4.
 
 INSTALL & MORE INFO
-* Read: Setup/INSTALL.md
-* Web: https://www.opendesktop.org/p/1774061/
+• Read: Setup/INSTALL.md
+• Web: https://www.opendesktop.org/p/1774061/

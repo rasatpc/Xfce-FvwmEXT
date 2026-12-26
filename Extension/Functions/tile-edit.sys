@@ -11,24 +11,31 @@ AddToFunc TileW
 
 DestroyFunc TileOn
 AddToFunc TileOn
-+ I All State 1 False
-+ I Test (Version >= 1.1.3) FvwmRearrange -auto_tile -gap 6 -maximize -win_cmd "State 1"
-+ I Test (Version = 1.1.2) FvwmRearrange -auto_tile -gap 6 -maximize
-+ I Test (Version < 1.1.1) FvwmRearrange -tile -r -mn 3 -maximize 0 0 86 82
-+ I TestRc (NoMatch) FvwmRearrange -auto_tile -gap 6 -maximize
++ I All (CurrentPage) State 1 False
 + I InfoStoreAdd TileSwitch$[monitor.current] ON
+# FVWM2 fallback (2.x version numbers are > 1.x)
++ I Test (Version >= 2.0.0) FvwmRearrange -tile -r -mn 3 -maximize 0 0 86 82
++ I TestRc (Match) Break
+# FVWM3 >= 1.1.3 supports -win_cmd
++ I Test (Version >= 1.1.3) FvwmRearrange -auto_tile -gap 6 -maximize -win_cmd "State 1"
++ I TestRc (Match) Break
+# FVWM3 1.1.1 - 1.1.2 supports -auto_tile without -win_cmd
++ I Test (Version >= 1.1.1) FvwmRearrange -auto_tile -gap 6 -maximize
++ I TestRc (Match) Break
+# FVWM3 < 1.1.1 fallback
++ I FvwmRearrange -tile -r -mn 3 -maximize 0 0 86 82
 
 DestroyFunc TileOff
 AddToFunc TileOff
 + I Current InfoStoreAdd WFocusId $[w.id]
-+ I Test (Version >= 1.1.3) All (State 1) Maximize
-+ I Test (Version < 1.1.3) All (CurrentPage, !Iconic, CirculateHit, !Sticky) Maximize Off
++ I Test (Version >= 1.1.3, Version < 2.0.0) All (CurrentPage, State 1) Maximize Off
++ I TestRc (NoMatch) All (CurrentPage, !Iconic, CirculateHit, !Sticky) Maximize Off
 + I InfoStoreAdd TileSwitch$[monitor.current] OFF
 + I WindowId $[infostore.WFocusId] Focus
 + I Current Raise
 
 #####
-## Testing which text editor is available.
+## Testing which text editor is available (last match wins).
 ## The variable EDT loads the available editor for the ControlMiniPanel.
 
 Test (x geany) InfoStoreAdd EDT "Exec exec geany"

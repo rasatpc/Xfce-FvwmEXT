@@ -8,12 +8,12 @@ It takes a snapshot of the window before it is iconified, and then assigns the i
 ## Install
 sudo apt install imagemagick x11-apps
 
-To install in .fvwm/local.config
+To install in /Conf/functions.config
 
 ## Add the below line.
 Read $[EXT_DIR]/Functions/Thumbnails/thumbnail.sys
 
 To edit
 
-## Copy to .fvwm/User and add below line in .fvwm/userEXT.sys
+## Copy to /User and add below line in .fvwm/user.conf
 Read $[USER_DIR]/Thumbnails/thumbnail.sys

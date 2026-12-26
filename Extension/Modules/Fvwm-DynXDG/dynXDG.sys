@@ -1,14 +1,9 @@
-## Modules: fvwm-dynXDG.sys
+## Modules: dynXDG.sys
 
 # Fvwm-DynXDG
 # A lightweight, dynamic XDG application, favorites, and recent-files menu.
 # Scans standard and Flatpak .desktop entries on-the-fly.
 ###################################
-
-SetEnv EXT_DIR $[HOME]/.fvwm/Extension
-
-# 0. Menu Styling (Flat Dark Theme)
-Read $[EXT_DIR]/Menu.conf
 
 # 1. XDG Category & Favorites Scanners
 # Args: $0 = MenuName, $1 = MenuTitle, $2 = IncludeRegex, $3 = ExcludeRegex (optional)
@@ -16,20 +11,20 @@ DestroyFunc ShowAppCategory
 AddToFunc ShowAppCategory
 + I DestroyMenu recreate $0
 + I AddToMenu $0 "$1" Title
-+ I PipeRead '$[EXT_DIR]/Modules/Fvwm-DynXDG/gen-xdg-menus.sh "$2" "$3"'
++ I PipeRead '"$[EXT_DIR]/Modules/Fvwm-DynXDG/gen-xdg-menus.sh" "$2" "$3"'
 
 DestroyFunc ShowFavorites
 AddToFunc ShowFavorites
 + I DestroyMenu recreate DynFavMenu
 + I AddToMenu DynFavMenu "Most Used Apps" Title
-+ I PipeRead '$[EXT_DIR]/Modules/Fvwm-DynXDG/gen-favorites.sh'
++ I PipeRead '"$[EXT_DIR]/Modules/Fvwm-DynXDG/gen-favorites.sh"'
 
 # 2. Dynamic Recent Files Scanner
 DestroyFunc ShowRecentFiles
 AddToFunc ShowRecentFiles
 + I DestroyMenu recreate DynRecentMenu
 + I AddToMenu DynRecentMenu "Recent Files" Title
-+ I PipeRead '$[EXT_DIR]/Modules/Fvwm-DynXDG/recent-files.sh'
++ I PipeRead '"$[EXT_DIR]/Modules/Fvwm-DynXDG/recent-files.sh"'
 
 # 3. Dynamic Submenus
 DestroyMenu DynFavMenu
@@ -80,7 +75,10 @@ AddToMenu DynXDGMenu "Fvwm-DynXDG" Title
 + "↻  Restart"                Restart
 
 # 5. Menu Button & Styles
-DestroyModuleConfig AppMenuBtn: *
+Style "AppMenuBtn" !Title, !Borders, Sticky, StaysOnTop, \
+    WindowListSkip, CirculateSkip, !Iconifiable, NeverFocus
+
+DestroyModuleConfig AppMenuBtn:*
 *AppMenuBtn: Geometry 76x30+100+10
 *AppMenuBtn: Colorset 36
 *AppMenuBtn: PressColorset 52
@@ -90,12 +88,8 @@ DestroyModuleConfig AppMenuBtn: *
 *AppMenuBtn: (1x1, Title "☰  Menu", \
   Action(Mouse 1) `Menu DynXDGMenu Root 100p 43p`)
 
-Style "AppMenuBtn" !Title, !Borders, Sticky, StaysOnTop
-Style "AppMenuBtn" WindowListSkip, CirculateSkip, NoIcon, NeverFocus
-
 # 6. Startup
-AddToFunc StartFunction
-+ I Module FvwmButtons AppMenuBtn
+## Module FvwmButtons AppMenuBtn (started in StartFunction)
 
 # Right-click on root desktop
 Mouse 3 R A Menu DynXDGMenu

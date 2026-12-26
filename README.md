@@ -1,12 +1,13 @@
 # Xfce with FvwmEXT
 
-FvwmEXT integrates the [FVWM](https://fvwm.org) window manager into existing Desktop Environments (DEs). While Xfce excels at session and application management, FVWM provides unmatched window control and virtual desktop management. Combining the two creates a lightweight, responsive desktop without sacrificing Xfce's convenience.
+FvwmEXT integrates the FVWM window manager into existing Desktop Environments (DEs). While Xfce excels at session and application management, FVWM provides unmatched window control and virtual desktop management. Combining the two creates a lightweight, responsive desktop without sacrificing Xfce's convenience.
 
-For Xfce, FvwmEXT is streamlined to replace `xfwm4` with the most useful FVWM extensions while leaving your existing Xfce setup and system configurations intact.
+For Xfce, FvwmEXT is streamlined to replace xfwm4 with the most useful FVWM extensions while leaving your existing Xfce setup and system configurations intact.
 
 [Screenshot:](https://rasatpc.net/Xfce-FvwmEXT/Xfce-FvwmEXT-v4.0.1.png)
 
 ## Features
+* Modular Configuration: Split into clean, dedicated files inside Conf/ (styles.conf, functions.conf, bindings.conf, menus.conf, and modules.conf) alongside safe user.conf and autostart.conf overrides.
 
 ### Extensions (configs)
 * Dynamic Menus: XDG application menu, favorite apps, and recent files.
@@ -22,14 +23,13 @@ For Xfce, FvwmEXT is streamlined to replace `xfwm4` with the most useful FVWM ex
 * Auto-Move Windows: Rules to automatically send specific applications to designated desktops or pages.
 
 ### Optional Components
-* FvwmPanel: A Fluxbox-style rounded panel featuring a taskbar, Zenity text entry, and a quick-access menu (*Restart*, *Identity*, and *FvwmPrompt*).
+* FvwmPanel: A Fluxbox-style rounded panel featuring a taskbar, Zenity text entry, and a quick-access menu (Restart, Identity, and FvwmPrompt).
 
 ## How It Works
 
-Upon your first FVWM startup, FvwmEXT automatically creates `~/.config/autostart/Fvwm2-3.desktop` executing `fvwm --replace`. This ensures FVWM seamlessly takes over window management every time you log into your Xfce session.
+Upon your first FVWM startup, FvwmEXT automatically creates ~/.config/autostart/Fvwm2-3.desktop executing fvwm --replace. This ensures FVWM seamlessly takes over window management every time you log into your Xfce session.
 
 ## Installation
 
 Getting started is straightforward: download, extract, install five dependencies, and switch your session.
-
-👉 See *Setup/INSTALL.md* for step-by-step instructions.
+👉 See Setup/INSTALL.md for step-by-step instructions.

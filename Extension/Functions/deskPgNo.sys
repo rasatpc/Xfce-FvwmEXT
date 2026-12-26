@@ -17,7 +17,7 @@ Id D, Action (Mouse 1) Nop)
 *PgNo: (85x1, Colorset 50, Title (Left) "Page: $[monitor.$[monitor.current].pagex]  \
 $[monitor.$[monitor.current].pagey]", Left, Id P, Action (Mouse 1) Nop)
 
-Style PgNo !Title, !Borders, WindowListSkip, Sticky, NeverFocus, !Iconifiable
+Style PgNo !Title, !Borders, WindowListSkip, Sticky, NeverFocus, !Iconifiable, StartsOnScreen $[monitor.primary], StaysOnTop
 
 KillModule FvwmButtons PgNo
 Module FvwmButtons PgNo

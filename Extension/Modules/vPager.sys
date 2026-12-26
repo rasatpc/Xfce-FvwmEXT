@@ -2,39 +2,41 @@
 #
 # VERTICAL PAGER
 
-## Colorsets
-## .fvwm/Extension/Colorsets.sys
+# Prevent duplicate instances on FVWM restart
+KillModule FvwmButtons VdeskBar
+KillModule FvwmEvent VdeskEvent
+KillModule FvwmPager VdeskPager
 
 DesktopName 0 Web
 DesktopName 1 Email
 DesktopName 2 Office
 DesktopName 3 Media
 
-DesktopSize "1 1"  ## (columns - rows)
+DesktopSize 1x1
 
 ## 1. Desk Indicator Bar with 1px white line.
-DestroyModuleConfig VdeskBar: *
+DestroyModuleConfig VdeskBar:*
 *VdeskBar: Geometry 90x28-0+11
 *VdeskBar: Columns 1
 *VdeskBar: Rows 28
 *VdeskBar: Frame 0
 *VdeskBar: Padding 0 0
 *VdeskBar: Font "xft:Sans:size=10:antialias=True"
-*VdeskBar: (1x27, Id "desk_ind", Title "Desk $[desk.n]", Colorset 36)
+# Use "Desk $[desk.n]" for numbers, or "$[desk.name$[desk.n]]" for Web/Email/etc.
+*VdeskBar: (1x27, Id "desk_ind", Title "$[desk.name$[desk.n]]", Colorset 36)
 *VdeskBar: (1x1, Colorset 12)
 
-## 2. Event Listener updating Desk number.
+## 2. Event Listener updating Desk label.
 DestroyFunc UpdateDeskBar
 AddToFunc UpdateDeskBar
-+ I SendToModule VdeskBar ChangeButton desk_ind Title "Desk $[desk.n]"
++ I SendToModule VdeskBar ChangeButton desk_ind Title "$[desk.name$[desk.n]]"
 
-DestroyModuleConfig VdeskEvent: *
+DestroyModuleConfig VdeskEvent:*
 *VdeskEvent: Cmd Function
 *VdeskEvent: new_desk UpdateDeskBar
 
 ## 3. Vertical Pager (4 desks)
-
-DestroyModuleConfig VdeskPager: *
+DestroyModuleConfig VdeskPager:*
 *VdeskPager: Geometry 90x260-0+39
 *VdeskPager: Rows 4
 *VdeskPager: Colorset * 36
@@ -57,6 +59,3 @@ Style VdeskPager NoTitle, !Handles, BorderWidth 0, Sticky, WindowListSkip, Fixed
 Module FvwmButtons VdeskBar
 Module FvwmEvent VdeskEvent
 Module FvwmPager VdeskPager 0 3
-
-## Change preloaded settings
-# *ControlMP: Geometry 330x32-132+10

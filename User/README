@@ -2,7 +2,7 @@ README
 
 Here you can add your own configs without getting affected by version updates or other official changes.
 
-For example, copy one of the config from .fvwm/Extension or make your own, and add with Read+link in .fvwm/userEXT.sys.
+For example, copy one of the config from .fvwm/Extension or make your own, and add with Read+link in .fvwm/user.conf
 
 Replace $[EXT_DIR] with $[USER_DIR], example:
 

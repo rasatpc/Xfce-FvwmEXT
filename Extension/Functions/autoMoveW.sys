@@ -4,12 +4,23 @@
 ## when they create windows.
 
 ## Copy this config to ~/.fvwm/User and edit for your installed apps.
+## Add ", SkipMapping" after "StartsOnPage X 0 0" if you do NOT want
+## FVWM to switch your view to that desk when the app opens.
 
-##		APPS		COMMAND			DESK/PAGE/SCREEN LOCATION
+##   APPS                   COMMAND         DESK PAGE_X PAGE_Y
 ## --------------------------------------------------------------------
 
-Style	*Firefox 	StartsOnPage	0 0 0	# desk 0
-Style	Chromium	StartsOnPage	0 0 0   # desk 0
-#Style	Evolution	StartsOnPage	1 0 0   # desk 1
-# Style	"Mozilla Thunderbird"	StartsOnPage	1 0 0	# desk 1
-#Style	Gimp		StartsOnPage	2 0 0	# desk 2
+# Desk 0 (Web)
+Style *Firefox*             StartsOnPage    0 0 0
+Style *firefox*             StartsOnPage    0 0 0
+Style *Chromium*            StartsOnPage    0 0 0
+
+# Desk 1 (Email)
+# Style *Evolution*         StartsOnPage    1 0 0
+# Style *Thunderbird*       StartsOnPage    1 0 0
+
+# Desk 2 (Office)
+# Style *Gimp*              StartsOnPage    2 0 0
+
+# Desk 3 (Media)
+# Style *vlc*               StartsOnPage    3 0 0
