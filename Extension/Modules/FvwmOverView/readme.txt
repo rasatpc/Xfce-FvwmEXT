@@ -9,5 +9,3 @@ To edit
 
 ## Copy to .fvwm/User and add below line in .fvwm/user.conf
 Read $[USER_DIR]/FvwmOverView/Oview.sys
-
-

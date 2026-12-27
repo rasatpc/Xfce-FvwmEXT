@@ -8,7 +8,7 @@ It takes a snapshot of the window before it is iconified, and then assigns the i
 ## Install
 sudo apt install imagemagick x11-apps
 
-To install in /Conf/functions.config
+To install in /Conf/functions.conf
 
 ## Add the below line.
 Read $[EXT_DIR]/Functions/Thumbnails/thumbnail.sys

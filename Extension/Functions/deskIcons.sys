@@ -70,7 +70,7 @@ AddToFunc MakeDeskBtn
 + I *$0: Geometry 84x28+$1+10
 + I *$0: Fore #ffffff
 + I *$0: Back #29353b
-+ I *$0: PressColorset 35
++ I *$0: PressColorset 52
 + I *$0: Frame 0
 + I *$0: Rows 1
 + I *$0: Pixmap none

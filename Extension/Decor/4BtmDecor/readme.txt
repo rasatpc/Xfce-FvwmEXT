@@ -3,7 +3,7 @@ readme.txt
 A Window Decor defines how a window looks.
 https://www.fvwm.org/Wiki/Config/Decor/
 
-To install in .fvwm/Conf/styles.config
+To install in .fvwm/Conf/styles.conf
 
 ## Add the below line.
 Read $[EXT_DIR]/Decor/4BtmDecor/button4Dec.sys

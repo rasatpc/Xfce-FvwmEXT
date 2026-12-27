@@ -33,7 +33,7 @@ DestroyModuleConfig FvwmPanel: *
 *FvwmPanel: Geometry 812x30+$[math./.$[math.-.$[monitor.$[monitor.primary].width],812],2]-8
 *FvwmPanel: Fore #ffffff
 *FvwmPanel: Back #181818
-*FvwmPanel: PressColorset 4
+*FvwmPanel: PressColorset 35
 *FvwmPanel: Frame 0
 *FvwmPanel: Rows 1
 *FvwmPanel: Pixmap none

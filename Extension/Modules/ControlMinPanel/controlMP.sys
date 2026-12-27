@@ -21,7 +21,7 @@ DestroyModuleConfig ControlMP:*
 *ControlMP: Geometry 330x28-100+10
 *ControlMP: Fore #ffffff
 *ControlMP: Back #29353b
-*ControlMP: PressColorset 4
+*ControlMP: PressColorset 52
 *ControlMP: Frame 0
 *ControlMP: Rows 1
 *ControlMP: Pixmap none
