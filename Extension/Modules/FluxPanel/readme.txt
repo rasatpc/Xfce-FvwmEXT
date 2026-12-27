@@ -20,11 +20,11 @@ This optional extension adds additional Fvwm features. It requires moving the Xf
 * Right-click for window options (Maximize, Iconify, Close, and Move to a selected Desk).
 
 ####
-To install FvwmPanel in .fvwm/userEXT.sys
+To install FvwmPanel in .fvwm/Conf/modules.conf
 ####
 
 Add the line below:
 Read $[EXT_DIR]/Modules/FluxPanel/fluxbox-panel.sys
 
-For editing and modification, copy it to .fvwm/User and add the line in .fvwm/userEXT.sys
+For editing and modification, copy it to .fvwm/User and add the line in .fvwm/user.conf
 Read $[USER_DIR]/FluxPanel/fluxbox-panel.sys

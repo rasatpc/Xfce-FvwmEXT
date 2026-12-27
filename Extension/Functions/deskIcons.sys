@@ -56,32 +56,33 @@ AddToFunc ToggleMaximize
 ##########
 
 ## Disallow the possibility of FvwmButtons being iconified.
-
 Style FvwmButtons !Iconifiable
 
-## Panel
+## Style for all 4 floating buttons
+Style DeskTitleIcon* !Borders, !Title, WindowListSkip, StaysOnTop, Sticky, NeverFocus
+Style DeskTitleIcon* StartsOnScreen $[monitor.primary]
 
-DestroyModuleConfig DeskTitleIcon: *
-*DeskTitleIcon: Geometry 366x28+$[math./.$[math.-.$[monitor.$[monitor.primary].width],366],2]+10
-*DeskTitleIcon: Fore #ffffff
-*DeskTitleIcon: Back #29353b
-*DeskTitleIcon: PressColorset 7
-*DeskTitleIcon: Frame 0
-*DeskTitleIcon: Rows 1
-*DeskTitleIcon: Pixmap none
-*DeskTitleIcon: Font "xft:Sans:size=11:antialias=True"
-  
-*DeskTitleIcon: (84x1, Title Iconify, Action AIconic)
-*DeskTitleIcon: (10x1, Colorset 50)
-*DeskTitleIcon: (84x1, Title Screen, Action ToggleMaximize)
-*DeskTitleIcon: (10x1, Colorset 50)
-*DeskTitleIcon: (84x1, Title Tile, Action TileW)
-*DeskTitleIcon: (10x1, Colorset 50)
-*DeskTitleIcon: (84x1, Title OverView, Action FoverView)
+## Helper function to build each 84x28 button
+DestroyFunc MakeDeskBtn
+AddToFunc MakeDeskBtn
++ I KillModule FvwmButtons $0
++ I DestroyModuleConfig $0: *
++ I *$0: Geometry 84x28+$1+10
++ I *$0: Fore #ffffff
++ I *$0: Back #29353b
++ I *$0: PressColorset 35
++ I *$0: Frame 0
++ I *$0: Rows 1
++ I *$0: Pixmap none
++ I *$0: Font "xft:Sans:size=11:antialias=True"
++ I *$0: (Title "$2", Action $3)
++ I Module FvwmButtons $0
 
-# Module FvwmButtons DeskTitleIcon (check StartFunction)
-
-## Style Setting
-
-Style DeskTitleIcon !Borders, !Title, WindowListSkip, StaysOnTop, Sticky, NeverFocus
-Style DeskTitleIcon StartsOnScreen $[monitor.primary]
+## Function to launch all 4 buttons with 10px open wallpaper gaps between them
+DestroyFunc StartDeskTitleIcons
+AddToFunc StartDeskTitleIcons
++ I InfoStoreAdd DeskBtnX $[math./.$[math.-.$[monitor.$[monitor.primary].width],366],2]
++ I MakeDeskBtn DeskTitleIcon1 $[infostore.DeskBtnX] Iconify AIconic
++ I MakeDeskBtn DeskTitleIcon2 $[math.+.$[infostore.DeskBtnX],94] Screen ToggleMaximize
++ I MakeDeskBtn DeskTitleIcon3 $[math.+.$[infostore.DeskBtnX],188] Tile TileW
++ I MakeDeskBtn DeskTitleIcon4 $[math.+.$[infostore.DeskBtnX],282] OverView FoverView

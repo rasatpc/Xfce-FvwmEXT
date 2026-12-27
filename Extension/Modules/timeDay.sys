@@ -3,9 +3,10 @@
 
 # Clean up any existing instances on restart
 KillModule FvwmButtons TimeDayButton
+KillModule FvwmScript FvwmScript-DateTime
 
 ## Time/Day panel color
-*FvwmScript: DefaultColorset 50
+*FvwmScript: DefaultColorset 36
 
 ## Window Styles (defined before spawning to prevent flicker)
 Style TimeDayButton NoTitle, !Handles, BorderWidth 0, BorderColorset 13, \
@@ -13,12 +14,13 @@ Style TimeDayButton NoTitle, !Handles, BorderWidth 0, BorderColorset 13, \
 
 ## Module Configuration
 DestroyModuleConfig TimeDayButton:*
-*TimeDayButton: Geometry 120x60-0-50
-*TimeDayButton: Columns 120
-*TimeDayButton: Rows 60
-*TimeDayButton: Colorset 50
-*TimeDayButton: Font "xft:Sans:Bold:size=14:antialias=True"
-*TimeDayButton: (120x60, Swallow "DateTime" 'Module FvwmScript FvwmScript-DateTime', Frame 0)
+*TimeDayButton: Geometry 90x50-0-50
+*TimeDayButton: Columns 90
+*TimeDayButton: Rows 50
+*TimeDayButton: Colorset 36
+*TimeDayButton: Padding 0 0
+
+*TimeDayButton: (90x50, Swallow "DateTime" 'Module FvwmScript FvwmScript-DateTime', Frame 0)
 
 ## Launch Module
 Module FvwmButtons TimeDayButton

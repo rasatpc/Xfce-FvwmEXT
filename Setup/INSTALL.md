@@ -84,7 +84,6 @@ Log back into your Xfce session—FVWM will automatically replace `xfwm4` and be
 
 ## Notes & Reverting
 
-* Transparency: For pseudo-transparency to blend properly, set the same wallpaper in both FVWM and Xfce.
 * Uninstall / Revert to Xfce's default window manager (`xfwm4`):
 
   rm ~/.config/autostart/Fvwm2-3.desktop

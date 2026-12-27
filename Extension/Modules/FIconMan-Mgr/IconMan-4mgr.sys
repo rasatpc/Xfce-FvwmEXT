@@ -5,18 +5,8 @@
 Read "$[EXT_DIR]/Modules/FIconMan-Mgr/manager-menu.conf"
 
 # Remove existing modules on reload
-KillModule FvwmButtons FvwmPanel
 KillModule FvwmButtons MgrMenuBar
 KillModule FvwmIconMan
-
-## Time/Day panel
-Style FvwmScript !Borders, !Title
-
-# Manager Background (Colorset 9 is reserved in Colorsets.sys)
-Colorset 9 fg #ffffff, bg #066e92, hi #066e92, sh #066e92, Plain, NoShape
-
-# Minimized Windows
-Colorset 39 fg #000000, bg #59667c, hi #4b5563, sh #1f2937, Plain, NoShape
 
 DestroyFunc FocusAndRaise
 AddToFunc FocusAndRaise
@@ -46,6 +36,7 @@ DestroyModuleConfig MgrMenuBar:*
 DestroyModuleConfig FvwmIconMan:*
 *FvwmIconMan: NumManagers 4
 
+# 90px wide positioned at -0 to align flush with MgrMenuBar
 *FvwmIconMan: * ButtonGeometry 90x24
 *FvwmIconMan: * Format "%c"
 *FvwmIconMan: * Font "xft:Sans:size=9:antialias=true"
@@ -53,14 +44,10 @@ DestroyModuleConfig FvwmIconMan:*
 *FvwmIconMan: * DrawIcons always
 *FvwmIconMan: * Sort id
 
-# Apply Colorsets & Flat Button Relief (comments on separate lines!)
-# Background
-*FvwmIconMan: * Colorset 15
-# Window unfocus
-*FvwmIconMan: * PlainColorset 36
-# Window focus
+# Apply Colorsets & Flat Button Relief
+*FvwmIconMan: * Colorset 36
+*FvwmIconMan: * PlainColorset 42
 *FvwmIconMan: * FocusColorset 35
-# Window minimized
 *FvwmIconMan: * IconColorset 39
 
 *FvwmIconMan: * ReliefThickness 1
@@ -71,51 +58,57 @@ DestroyModuleConfig FvwmIconMan:*
 
 ## Mouse Actions
 # ====================================
-# Left-click (1), Middle-click (2), and Right-click (3) inside Manager areas.
+# Left-click (1), Middle-click (2), and Right-click (3) inside Manager areas
 *FvwmIconMan: * Action Mouse 1 N sendcommand "Function FocusAndRaise"
 *FvwmIconMan: * Action Mouse 2 N sendcommand "Thumbnail"
 *FvwmIconMan: * Action Mouse 3 N sendcommand "Close"
 
-# Middle-scroll - Move window one Desk up and down (bounded to desks 0-3).
+# Middle-scroll - Move window one Desk up and down (bounded to desks 0-3)
 *FvwmIconMan: * Action Mouse 4 A sendcommand "MoveToDesk 1 0 3"
 *FvwmIconMan: * Action Mouse 5 A sendcommand "MoveToDesk -1 0 3"
 
 # Ctrl + Right-click - Window Cloning (lowercases resource name safely)
 *FvwmIconMan: * Action Mouse 3 C sendcommand 'Exec exec sh -c "exec \$(printf %s \"\$1\" | tr A-Z a-z)" _ $[w.resource]'
 
-# MANAGER 1-4 (Positioned vertically on right edge)
-# =================================================
+# MANAGER 1-4 (Positioned vertically at -0, 1x0 for true wallpaper gaps)
+# =========================================================================
 
 # 1. Web browsers, email, and chat clients
 *FvwmIconMan: 1 Title "Web-Com"
-*FvwmIconMan: 1 ManagerGeometry 1x4-0+379
+*FvwmIconMan: 1 ManagerGeometry 1x0-0+379
 *FvwmIconMan: 1 Show $[infostore.AppGroup_WebCom]
 
 # 2. Graphics, media players, and LibreOffice suite
 *FvwmIconMan: 2 Title "Grap-Med"
-*FvwmIconMan: 2 ManagerGeometry 1x4-0+500
+*FvwmIconMan: 2 ManagerGeometry 1x0-0+500
 *FvwmIconMan: 2 Show $[infostore.AppGroup_GraphMed]
 
 # 3. Terminals, IDEs/editors, file managers, and system tools
 *FvwmIconMan: 3 Title "Dev-Syst"
-*FvwmIconMan: 3 ManagerGeometry 1x4-0+621
+*FvwmIconMan: 3 ManagerGeometry 1x0-0+621
 *FvwmIconMan: 3 Show $[infostore.AppGroup_DevSys]
 
 # 4. Everything else (catch-all via DontShow)
 *FvwmIconMan: 4 Title "Misc-App"
-*FvwmIconMan: 4 ManagerGeometry 1x5-0+742
+*FvwmIconMan: 4 ManagerGeometry 1x0-0+742
 *FvwmIconMan: 4 DontShow $[infostore.AppGroup_DevSys] \
                          $[infostore.AppGroup_WebCom] \
                          $[infostore.AppGroup_GraphMed]
 
-# STARTUP & STYLES
+# TITLEBAR DECORATION (Exact 1px white bottom line matching MgrMenuBar)
+# =====================================================================
 
-# Module FvwmButtons MgrMenuBar (started in StartFunction)
-# Module FvwmIconMan (started in StartFunction)
+DestroyDecor FvwmIconManDecor
+AddToDecor FvwmIconManDecor
++ TitleStyle Height 26
++ TitleStyle Inactive VGradient 26 3 #29353b 96 #29353b 0 #ffffff 4 #ffffff -- Flat
+
+# STYLES
+# ====================================
 
 # Disable all 10 titlebar layout buttons individually
 Style FvwmIconMan !Button 0, !Button 1, !Button 2, !Button 3, !Button 4
 Style FvwmIconMan !Button 5, !Button 6, !Button 7, !Button 8, !Button 9
 
-# Text-only, flat appearance, remove frames, Titlebar Colorset 36.
-Style FvwmIconMan Font "xft:Sans:size=11:antialias=true", Title, TitleAtTop, MwmButtons, NoHandles, HandleWidth 0, BorderWidth 0, Sticky, WindowListSkip, EWMHIgnoreStrutHints, NeverFocus, !Iconifiable, Colorset 36
+# Text-only, flat appearance, 1px white bottom line
+Style FvwmIconMan Font "xft:Sans:size=11:antialias=true", Title, TitleAtTop, NoHandles, HandleWidth 0, BorderWidth 0, Sticky, WindowListSkip, EWMHIgnoreStrutHints, NeverFocus, !Iconifiable, Colorset 36, UseDecor FvwmIconManDecor
