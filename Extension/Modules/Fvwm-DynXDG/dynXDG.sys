@@ -79,7 +79,7 @@ Style "AppMenuBtn" !Title, !Borders, Sticky, StaysOnTop, \
     WindowListSkip, CirculateSkip, !Iconifiable, NeverFocus
 
 DestroyModuleConfig AppMenuBtn:*
-*AppMenuBtn: Geometry 76x30+100+10
+*AppMenuBtn: Geometry 76x28+100+10
 *AppMenuBtn: Colorset 36
 *AppMenuBtn: PressColorset 52
 *AppMenuBtn: Font "xft:Sans:size=11:antialias=True"
