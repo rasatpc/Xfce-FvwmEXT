@@ -1,8 +1,8 @@
 ## Functions: deskPgNo.sys
-#
-## Horizontal Desk and page indicator shows the desk number
-## and which page is currently being displayed.
-## Desk/Page number panel.
+##
+# Horizontal Desk and page indicator shows the desk number
+# and which page is currently being displayed.
+# Desk/Page number panel.
 
 DestroyModuleConfig PgNo:*
 *PgNo: Geometry 235x28+186+10
