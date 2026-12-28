@@ -62,7 +62,7 @@ DestroyModuleConfig FvwmPanel: *
 *FvwmPanel: (2x1, Colorset 40, Padding 0 0)
 
 # Help button (20px)
-*FvwmPanel: (20x1, Title "?", ActionOnPress, ActiveColorset 41, Action(Mouse 1) `Exec exec $[infostore.EDT] "$[EXT_DIR]/Modules/FluxPanel/readme.txt"`)
+*FvwmPanel: (20x1, Title "?", ActionOnPress, ActiveColorset 41, Action(Mouse 1) `$[infostore.EDT] "$[EXT_DIR]/Modules/FluxPanel/readme.txt"`)
 
 *FvwmPanel: (20x1, Colorset 40, Padding 0 0)
 
