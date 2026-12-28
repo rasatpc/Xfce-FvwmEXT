@@ -1,73 +1,79 @@
 ## Modules: fluxbox-panel.sys
-## Fluxbox-style round-ended panel.
-## Module Actions
+## Fluxbox-style round-ended panel (812x30, centered on any screen, FVWM3 & FVWM2).
 
+## Clean up existing module instances on reload
 KillModule FvwmButtons MgrMenuBar
+KillModule FvwmButtons FvwmPanel
 KillModule FvwmIconMan
 
-# WindowList of all open windows sorted by desk and page.
+## Icons path
+SetEnv boxIcons "$[EXT_DIR]/Modules/FluxPanel/panel"
 
+## Centering Math for 812x30 on any screen resolution
+Test (Version 3.*) SetEnv PANEL_X $[math.+.$[monitor.$[monitor.primary].x],$[math./.$[math.-.$[monitor.$[monitor.primary].width],812],2]]
+Test (!Version 3.*) PipeRead 'echo "SetEnv PANEL_X $(( ($[vp.width] - 812) / 2 ))"'
+
+## Automatically recenter panel if monitor resolution/layout changes (FVWM3)
+Test (Version 3.*) DestroyFunc RandRFunc
+Test (Version 3.*) AddToFunc RandRFunc
++ I Read "$[EXT_DIR]/Modules/FluxPanel/fluxbox-panel.sys"
+
+## WindowList helper
 DestroyFunc TriggerWindowLookUp
 AddToFunc TriggerWindowLookUp
 + I WindowList Root c c
 
 ## Drop Menu
-
 DestroyMenu MenuPanel
 AddToMenu MenuPanel
 + "Fvwm Wallpapers" Popup BGMenu item +80 -45m
 + "" Nop
 + "Restart " Restart
 + "Identify " Module FvwmIdent
-Test (x FvwmPrompt) + "Fvwm Prompt " Exec exec xterm "FvwmPrompt"
+Test (x FvwmPrompt) + "Fvwm Prompt " Exec exec xterm -e FvwmPrompt
 Test (!x FvwmPrompt) + "Fvwm Console " Module FvwmConsole -terminal
 + "Window List " TriggerWindowLookUp
 
-## Icons
-
-SetEnv boxIcons $[EXT_DIR]/Modules/FluxPanel/panel
-
-## Panel
-
+## Panel Configuration (Total columns = 812 to match 812x30 geometry)
 DestroyModuleConfig FvwmPanel: *
-*FvwmPanel: Geometry 812x30+$[math./.$[math.-.$[monitor.$[monitor.primary].width],812],2]-8
+*FvwmPanel: Geometry 812x30+$[PANEL_X]-8
 *FvwmPanel: Fore #ffffff
 *FvwmPanel: Back #181818
 *FvwmPanel: PressColorset 35
 *FvwmPanel: Frame 0
 *FvwmPanel: Rows 1
+*FvwmPanel: Columns 812
 *FvwmPanel: Pixmap none
 *FvwmPanel: Font "xft:Sans:size=11:antialias=True"
-*FvwmPanel: (15x1, Icon $[boxIcons]/left-round.png, Padding 0 0 )
 
-# MenuStart button
+# Left rounded cap (15px)
+*FvwmPanel: (15x1, Icon $[boxIcons]/left-round.png, Padding 0 0)
+
+# MenuStart button (100px)
 *FvwmPanel: (100x1, Icon $[boxIcons]/Fvwm-58x20.png, Colorset 40, ActionOnPress, Action(Mouse 1) Menu MenuPanel Rectangle +$left-34 0 -111m)
 
-*FvwmPanel: (722x1, Swallow (UseOld) FvwmIconMan 'Module FvwmIconMan', Frame 0)
+# Swallowed Taskbar (580px: 812 - 232 fixed pixels = 580px)
+*FvwmPanel: (580x1, Swallow (UseOld) FvwmIconMan 'Module FvwmIconMan', Frame 0)
 *FvwmPanel: (2x1, Colorset 40, Padding 0 0)
 
-# Dialog box (300x150), adds text on the top of list.
-*FvwmPanel: (58x1, Title "Note", ActiveColorset 41, Action `Exec exec sh -c 'note=$(zenity --text-info --editable --title="" --text="" --width=300 --height=150) && [ -n "$note" ] && file="$HOME/Desktop/notes.txt" && tmp=$(mktemp) && printf "# %s\n%s\n\n" "$(date "+%d-%m-%Y")" "$note" > "$tmp" && [ -f "$file" ] && cat "$file" >> "$tmp"; mv "$tmp" "$file"'`)
+# Note Dialog button (58px) - Prepends dated note to ~/Desktop/notes.txt
+*FvwmPanel: (58x1, Title "Note", ActiveColorset 41, Action `Exec exec sh -c 'note=$(zenity --text-info --editable --title="" --text="" --width=300 --height=150) && [ -n "$note" ] && file="$HOME/Desktop/notes.txt" && tmp=$(mktemp) && printf "# %s\n%s\n\n" "$(date "+%d-%m-%Y")" "$note" > "$tmp" && { [ ! -f "$file" ] || cat "$file" >> "$tmp"; } && mv "$tmp" "$file"'`)
 
 *FvwmPanel: (2x1, Colorset 40, Padding 0 0)
 
-# How-to-do text description.
-*FvwmPanel: (20x1, Title "?", ActionOnPress, ActiveColorset 41, Action(Mouse 1) $[infostore.EDT] $[EXT_DIR]/Modules/FluxPanel/readme.txt)
+# Help button (20px)
+*FvwmPanel: (20x1, Title "?", ActionOnPress, ActiveColorset 41, Action(Mouse 1) `Exec exec $[infostore.EDT] "$[EXT_DIR]/Modules/FluxPanel/readme.txt"`)
 
 *FvwmPanel: (20x1, Colorset 40, Padding 0 0)
-*FvwmPanel: (15x1, Icon $[boxIcons]/right-round.png, Padding 0 0 )
 
-Module FvwmButtons FvwmPanel
+# Right rounded cap (15px)
+*FvwmPanel: (15x1, Icon $[boxIcons]/right-round.png, Padding 0 0)
 
-## Style Setting
-
+## Panel Window Styles
 Style FvwmPanel !Borders, !Title, WindowListSkip, StaysOnTop, Sticky, CirculateSkip, NeverFocus
-Style FvwmPanel StartsOnScreen $[monitor.primary]
+Test (Version 3.*) Style FvwmPanel StartsOnScreen $[monitor.primary]
 
-## FvwmIconMan
-
-# Custom function to restore, raise, and warp the viewport.
-
+## FvwmIconMan Functions & Menus
 DestroyFunc IconManClick
 AddToFunc IconManClick
 + I Iconify off
@@ -76,15 +82,11 @@ AddToFunc IconManClick
 
 DestroyFunc IconManMinimize
 AddToFunc IconManMinimize
-+ I Thumbnail ## Iconify on
-
-# Calls the menu to appear above the bottom screen edge.
++ I Thumbnail
 
 DestroyFunc TriggerIconManMenu
 AddToFunc TriggerIconManMenu
 + I Menu MenuIconManWindowOps Mouse +0-0 -111m
-
-# Define the context menu layout
 
 DestroyMenu MenuIconManWindowOps
 AddToMenu MenuIconManWindowOps "Win Options: " Title
@@ -98,47 +100,43 @@ AddToMenu MenuIconManWindowOps "Win Options: " Title
 + "  Office Desk"  MoveToDesk 0 2
 + "  Misc Desk"    MoveToDesk 0 3
 
-DestroyModuleConfig FvwmIconMan:*
+## FvwmIconMan Configuration
+DestroyModuleConfig FvwmIconMan: *
 *FvwmIconMan: NumManagers 1
 *FvwmIconMan: 1 Resolution global
 *FvwmIconMan: 1 ButtonGeometry 120x30
 *FvwmIconMan: 1 ManagerGeometry 1x1
 *FvwmIconMan: 1 ReliefThickness 2
 *FvwmIconMan: DrawIcons always
-*FvwmIconMan: Format "[%c] %t
+*FvwmIconMan: Format "[%c] %t"
 
-# Left click Window Activation / Window Selection Toggle.
+# Left click: Restore, raise, and focus window
 *FvwmIconMan: Action Mouse 1 N sendcommand IconManClick
 
-# Ctrl + Left Click minimize the window.
+# Ctrl + Left click: Minimize/Thumbnail window
 *FvwmIconMan: Action Mouse 1 C sendcommand IconManMinimize
 
-# Auto-Paste macro:
-# Primary-to-Clipboard, highlight and paste automation.
-# Middle click (Goes to pasted place).
+# Middle click: Primary-to-Clipboard auto-paste into target window
 *FvwmIconMan: Action Mouse 2 N sendcommand "Exec exec sh -c 'xclip -o -selection primary | xclip -i -selection clipboard; xdotool windowactivate --sync $[w.id] key Shift+Insert key Return'"
 
-# Ctrl + Middle click (Return to highlight place)
-*FvwmIconMan: Action Mouse 2 C sendcommand "Exec exec sh -c 'xclip -o -selection primary | xclip -i -selection clipboard; ORIG_WIN=\$(xdotool getactivewindow); xdotool windowactivate --sync $[w.id] key --clearmodifiers Shift+Insert Return; xdotool windowactivate \$ORIG_WIN'"
+# Ctrl + Middle click: Auto-paste and return focus to original window
+*FvwmIconMan: Action Mouse 2 C sendcommand "Exec exec sh -c 'xclip -o -selection primary | xclip -i -selection clipboard; ORIG_WIN=$(xdotool getactivewindow); xdotool windowactivate --sync $[w.id] key --clearmodifiers Shift+Insert Return; xdotool windowactivate $ORIG_WIN'"
 
-# Taskbar Context Menu:
-# Right-click Taskbar Context Menu.
-
-*FvwmIconMan: Action Mouse 3 N sendcommand Nop
+# Right click: Window operations context menu
 *FvwmIconMan: Action Mouse 3 N sendcommand TriggerIconManMenu
 
-# Middle-scroll Up and Down: Move window one Desk up and down.
-
+# Scroll Up/Down: Move window between desks
 *FvwmIconMan: Action Mouse 4 A sendcommand "MoveToDesk +1"
 *FvwmIconMan: Action Mouse 5 A sendcommand "MoveToDesk -1"
 
-# Ctrl + Right-click Window Cloning
-# Launches an identical twin instance.
+# Ctrl + Right click: Launch identical window instance
 *FvwmIconMan: Action Mouse 3 C sendcommand "Exec exec $[w.resource]"
 
-## Check .fvwm/Extension/Colorsets.sys
+## Colorsets (Defined in .fvwm/Extension/Colorsets.sys)
+*FvwmIconMan: 1 Colorset 36
+*FvwmIconMan: 1 FocusColorset 41
+*FvwmIconMan: 1 SelectColorset 0
+*FvwmIconMan: 1 IconColorset 0
 
-*FvwmIconMan: 1 Colorset 36       # Default state (Inactive windows)
-*FvwmIconMan: 1 FocusColorset 41  # Active / Focused window 
-*FvwmIconMan: 1 SelectColorset 0  # When hovering/clicking the button
-*FvwmIconMan: 1 IconColorset 0    # Minimized / Iconified windows
+## Launch Panel
+Module FvwmButtons FvwmPanel
