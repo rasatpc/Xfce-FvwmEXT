@@ -1,5 +1,5 @@
 ## Modules: dynXDG.sys
-##
+
 # Fvwm-DynXDG
 # A lightweight, dynamic XDG application, favorites, and recent-files menu.
 # Scans standard and Flatpak .desktop entries on-the-fly.

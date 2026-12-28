@@ -4,7 +4,7 @@ FvwmEXT integrates the FVWM window manager into existing Desktop Environments (D
 
 For Xfce, FvwmEXT is streamlined to replace xfwm4 with the most useful FVWM extensions while leaving your existing Xfce setup and system configurations intact.
 
-[Screenshot:](https://rasatpc.net/Xfce-FvwmEXT/Xfce-FvwmEXT-v4.0.1.png)
+[Screenshot:](https://rasatpc.net/Xfce-FvwmEXT/Xfce-FvwmEXT-v4.7.1.png)
 
 ## Features
 * Modular Configuration: Split into clean, dedicated files inside Conf/ (styles.conf, functions.conf, bindings.conf, menus.conf, and modules.conf) alongside safe user.conf and autostart.conf overrides.
